@@ -4,7 +4,7 @@
 
 **在线预览** → https://qing-afk1.github.io/3d-model-showcase/
 
-![展示页](renders/viewer.png)
+![紫电短刀 · 三视角重渲](renders/blade-render.png)
 
 ---
 

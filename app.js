@@ -7,8 +7,8 @@ const ASSETS = [
     en: "PLASMA BLADE",
     type: "武器 · 单体",
     src: "assets/blade.glb",
-    orbit: "20deg 58deg 80%",
-    fov: "34deg",
+    orbit: "20deg 58deg 104%",
+    fov: "32deg",
     badge: "GLB · DRACO · PBR",
     stats: [
       ["三角面", "59 999", "60 k"],
