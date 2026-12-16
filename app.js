@@ -65,18 +65,21 @@ const ASSETS = [
   },
   {
     no: "05",
-    name: "小乔 · 金瞳复原",
+    name: "小乔 · 高清重绘",
     en: "XIAO QIAO",
-    type: "角色 · 贴图复原",
-    src: "assets/xiaoqiao.glb",
-    orbit: "0deg 82deg 100%",
+    type: "角色 · 面部精修",
+    src: "assets/xiaoqiao-studio.glb",
+    environment: "assets/xiaoqiao-studio.hdr",
+    exposure: 1.05,
+    orbit: "0deg 82deg 104%",
     fov: "32deg",
-    badge: "GLB · 240 K TRIS",
+    closeup: { orbit: "10deg 90deg 0.46m", target: "-0.014m 0.918m 0m", fov: "30deg" },
+    badge: "高清脸部 · 柔光影棚 · DRACO",
     stats: [
-      ["三角面", "240 000", "199 万 → 24 万"],
-      ["贴图", "2048² × 3", "PBR"],
-      ["文件", "1.83 MB", "GLB · Draco"],
-      ["处理", "脸部照参考插画三维重投影：金瞳、笑容、暖肤；脸部法线与粗糙度重制；全身塌陷至 24 万面"]
+      ["三角面", "302 506", "脸部 14 950 面保留"],
+      ["贴图", "2048 × 2560", "独立面颈 UV · PBR"],
+      ["文件", "3.85 MB", "GLB · Draco"],
+      ["处理", "金紫虹膜、眼线与微笑重绘，面部轻微平滑；身体减面，脸部保留完整；中性主光、柔和补光与背部轮廓光"]
     ]
   }
 ];
@@ -91,9 +94,21 @@ function boot() {
   const loadbar = document.getElementById("loadbar");
   const resetBtn = document.getElementById("reset");
   const spinBtn = document.getElementById("spin");
+  const detailBtn = document.getElementById("detail");
   const stage = document.querySelector(".stage");
 
   let posterEl = null;
+  let closeup = false;
+
+  function setView(a) {
+    const view = closeup && a.closeup ? a.closeup : a;
+    viewer.minCameraOrbit = closeup ? "auto auto 0.15m" : "auto auto auto";
+    viewer.cameraTarget = view.target || "auto auto auto";
+    viewer.cameraOrbit = view.orbit;
+    viewer.fieldOfView = view.fov;
+    detailBtn.textContent = closeup ? "查看全身" : "面部特写";
+    detailBtn.setAttribute("aria-pressed", String(closeup));
+  }
 
   function ensurePoster() {
     if (posterEl) return posterEl;
@@ -142,6 +157,13 @@ function boot() {
   function select(i) {
     current = i;
     const a = ASSETS[i];
+    closeup = false;
+    detailBtn.hidden = !a.closeup;
+    viewer.environmentImage = a.environment || "neutral";
+    viewer.exposure = a.exposure || 1.05;
+    viewer.shadowIntensity = a.closeup ? 0.55 : 0.9;
+    viewer.shadowSoftness = a.closeup ? 1 : 0.85;
+    viewer.alt = a.name + "，可拖拽旋转和缩放的 3D 模型";
 
     if (history.replaceState) history.replaceState(null, "", "#" + i);
 
@@ -168,8 +190,7 @@ function boot() {
     loadbar.style.width = "0%";
     viewer.classList.remove("ready");
 
-    viewer.cameraOrbit = a.orbit;
-    viewer.fieldOfView = a.fov;
+    setView(a);
     viewer.src = a.src;
   }
 
@@ -192,8 +213,17 @@ function boot() {
   resetBtn.addEventListener("click", () => {
     const a = ASSETS[current];
     if (a.poster) return;
-    viewer.cameraOrbit = a.orbit;
-    viewer.fieldOfView = a.fov;
+    closeup = false;
+    setView(a);
+  });
+
+  detailBtn.addEventListener("click", () => {
+    const a = ASSETS[current];
+    if (!a.closeup) return;
+    closeup = !closeup;
+    viewer.removeAttribute("auto-rotate");
+    spinBtn.setAttribute("aria-pressed", "false");
+    setView(a);
   });
 
   spinBtn.addEventListener("click", () => {

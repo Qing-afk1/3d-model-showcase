@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D 资产库 — 紫电短刀 / 角色模型</title>
 <meta name="description" content="5 件 3D 资产：AI 生成原始网格，Blender 重制拓扑与材质，导出为网页可交互 GLB 与游戏引擎格式。">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261217">
 <script type="module" src="assets/model-viewer.min.js"></script>
 </head>
 <body class="shell">
@@ -43,6 +43,7 @@
     </model-viewer>
     <div class="loadbar" id="loadbar"></div>
     <div class="stage-tools">
+      <button class="tool" id="detail" type="button" aria-pressed="false" hidden>面部特写</button>
       <button class="tool" id="reset" type="button">重置视角</button>
       <button class="tool" id="spin" type="button" aria-pressed="false">自动旋转</button>
     </div>
@@ -51,6 +52,6 @@
 
 <footer class="spec" id="spec"></footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261217"></script>
 </body>
 </html>

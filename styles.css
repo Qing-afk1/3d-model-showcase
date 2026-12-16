@@ -266,6 +266,7 @@ model-viewer.ready { opacity: 1; }
 }
 
 .tool:hover { border-color: rgba(142, 124, 255, 0.55); color: #fff; }
+.tool[hidden] { display: none; }
 .tool[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 
 .stage-badge {
